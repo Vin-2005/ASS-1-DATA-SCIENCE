@@ -1,0 +1,50 @@
+# column_chart_example.py
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Sample dataset
+data = {
+    "Products": ["Apples", "Bananas", "Cherries", "Dates", "Elderberries"],
+    "Sales_Q1": [120, 90, 70, 50, 30],
+    "Sales_Q2": [150, 80, 60, 90, 40],
+}
+
+# Convert to DataFrame
+df = pd.DataFrame(data)
+
+print("Data for visualization:\n", df)
+
+# Column chart for Sales_Q1
+plt.figure(figsize=(8, 5))
+plt.bar(df["Products"], df["Sales_Q1"], color="skyblue")
+plt.title("Sales in Q1")
+plt.xlabel("Products")
+plt.ylabel("Units Sold")
+plt.grid(axis="y", linestyle="--", alpha=0.7)
+plt.show()
+
+# Column chart for Sales_Q2
+plt.figure(figsize=(8, 5))
+plt.bar(df["Products"], df["Sales_Q2"], color="orange")
+plt.title("Sales in Q2")
+plt.xlabel("Products")
+plt.ylabel("Units Sold")
+plt.grid(axis="y", linestyle="--", alpha=0.7)
+plt.show()
+
+# Grouped Column Chart
+plt.figure(figsize=(8, 5))
+bar_width = 0.35
+x = range(len(df["Products"]))
+
+plt.bar([i - bar_width/2 for i in x], df["Sales_Q1"], width=bar_width, label="Q1", color="skyblue")
+plt.bar([i + bar_width/2 for i in x], df["Sales_Q2"], width=bar_width, label="Q2", color="orange")
+
+plt.xticks(x, df["Products"])
+plt.title("Sales Comparison (Q1 vs Q2)")
+plt.xlabel("Products")
+plt.ylabel("Units Sold")
+plt.legend()
+plt.grid(axis="y", linestyle="--", alpha=0.7)
+plt.show()
